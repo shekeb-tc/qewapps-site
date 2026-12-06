@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo | Payment Plans for Zoho Books | QEW Apps</title>
+<meta name="description" content="Try the Payment Plans demo: split an invoice into scheduled installments that charge automatically.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.demo-wrap{max-width:1120px;margin:0 auto;padding:48px 24px 80px}
+.demo-intro h1{font-size:clamp(30px,4vw,44px);letter-spacing:-.02em}
+.demo-intro p{margin:12px 0 0;font-size:17px;color:var(--body);max-width:640px;line-height:1.6}
+.banner{margin-top:20px;font-size:14px;color:#92400E;background:#FEF3C7;border:1px solid #FDE68A;border-radius:8px;padding:10px 14px;display:inline-block}
+.app{margin-top:32px;display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.invoice{flex:1 1 420px;min-width:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.inv-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--line);background:#FAFAFB}
+.inv-bar .title{font-weight:600}
+.inv-actions{display:flex;gap:8px;flex-wrap:wrap}
+.ghost{background:#fff;border:1px solid #D1D5DB;border-radius:6px;padding:10px 14px;font:inherit;font-size:14px;color:#374151;min-height:44px}
+.pp-btn{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:10px 16px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;min-height:44px}
+.pp-btn:hover{background:var(--accent-dark)}
+.inv-body{padding:24px 20px}
+.inv-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.inv-head h2{font-size:26px}
+.muted{color:var(--muted);font-size:14px;margin:4px 0 0}
+table.items{width:100%;border-collapse:collapse;margin-top:24px;font-size:15px}
+table.items th{text-align:left;font-size:13px;color:var(--muted);font-weight:600;border-bottom:1px solid var(--line);padding:8px 0}
+table.items td{padding:12px 0;border-bottom:1px solid var(--line)}
+table.items .r{text-align:right}
+.totals{margin-top:16px;display:flex;justify-content:flex-end}
+.totals div{min-width:220px;display:flex;justify-content:space-between;font-weight:600;font-size:17px}
+.status{margin-top:20px;padding:14px 16px;border-radius:10px;background:var(--ground);font-size:14px;color:#374151}
+.status.on{background:var(--accent-tint);color:#064E3B}
+.panel{flex:1 1 380px;min-width:0;background:#fff;border:2px solid var(--accent);border-radius:14px;padding:24px}
+.panel[hidden]{display:none}
+.panel h3{font-size:20px}
+.field{margin-top:16px}
+.field label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.field input,.field select{width:100%;font:inherit;font-size:15px;padding:10px 12px;border:1px solid #D1D5DB;border-radius:8px;min-height:44px;background:#fff}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sched{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-direction:column;gap:8px;max-height:320px;overflow:auto}
+.sched li{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;border-radius:8px;background:var(--ground);font-size:14px}
+.sched li b{font-weight:600}
+.check{margin-top:12px;font-size:13px;color:var(--muted)}
+.check.bad{color:#B91C1C}
+.panel-actions{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap}
+.done{margin-top:16px;padding:14px 16px;border-radius:10px;background:var(--accent-tint);color:#064E3B;font-size:14px;line-height:1.5}
+.next-cta{margin-top:48px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px}
+.next-cta h2{font-size:24px}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">Q</span><span class="brand-name">QEW Apps</span></a>
+    <div class="nav-links"><a href="index.html#product">Payment Plans</a><a href="index.html#pricing">Pricing</a><a class="btn btn-primary" href="index.html#beta">Join the beta</a></div>
+  </nav>
+</header>
+
+<main class="demo-wrap">
+  <div class="demo-intro">
+    <h1>Try Payment Plans</h1>
+    <p>This is how the extension looks inside a Zoho Books invoice. Click <strong>Payment Plan</strong>, change the schedule, and watch the installments update.</p>
+    <p class="banner">Interactive demo with sample data. Nothing is charged and no Zoho account is connected.</p>
+  </div>
+
+  <div class="app">
+    <section class="invoice" aria-label="Sample invoice">
+      <div class="inv-bar">
+        <span class="title">INV-00042</span>
+        <div class="inv-actions">
+          <button class="ghost" type="button" disabled>Edit</button>
+          <button class="ghost" type="button" disabled>Send</button>
+          <button class="pp-btn" type="button" id="openPlan" aria-expanded="false" aria-controls="planPanel">Payment Plan</button>
+        </div>
+      </div>
+      <div class="inv-body">
+        <div class="inv-head">
+          <div><h2>Invoice</h2><p class="muted">Bill to: Rivera Family Dental</p></div>
+          <div style="text-align:right"><p class="muted">Invoice date: <span id="invDate"></span></p><p class="muted">Terms: Payment plan</p></div>
+        </div>
+        <table class="items">
+          <thead><tr><th>Item</th><th class="r">Amount</th></tr></thead>
+          <tbody>
+            <tr><td>Practice systems setup</td><td class="r">$2,400.00</td></tr>
+            <tr><td>Staff training (3 sessions)</td><td class="r">$600.00</td></tr>
+          </tbody>
+        </table>
+        <div class="totals"><div><span>Total</span><span>$3,000.00</span></div></div>
+        <div class="status" id="invStatus">No payment plan. Client pays the full balance by the due date.</div>
+      </div>
+    </section>
+
+    <section class="panel" id="planPanel" hidden aria-label="Payment plan settings">
+      <h3>Set up a payment plan</h3>
+      <div class="row2">
+        <div class="field"><label for="down">Down payment ($)</label><input id="down" type="number" min="0" step="50" value="600"></div>
+        <div class="field"><label for="count">Installments</label><input id="count" type="number" min="1" max="24" value="3"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="freq">Frequency</label>
+          <select id="freq"><option value="monthly">Monthly</option><option value="biweekly">Every 2 weeks</option><option value="weekly">Weekly</option></select>
+        </div>
+        <div class="field"><label for="start">First installment</label><input id="start" type="date"></div>
+      </div>
+      <div class="field"><label for="method">Charge to</label>
+        <select id="method"><option>Saved card ending 4242</option><option>Saved bank account ending 6789 (ACH)</option></select>
+      </div>
+      <ul class="sched" id="sched" aria-live="polite"></ul>
+      <p class="check" id="check"></p>
+      <div class="panel-actions">
+        <button class="pp-btn" type="button" id="activate">Send to client for approval</button>
+        <button class="ghost" type="button" id="cancel">Cancel</button>
+      </div>
+      <div class="done" id="done" hidden></div>
+    </section>
+  </div>
+
+  <div class="next-cta">
+    <div><h2>Want this in your Zoho Books?</h2><p class="muted">Beta spots are free. Tell us how your clients pay today.</p></div>
+    <a class="btn btn-primary" href="mailto:shekeb@gmail.com?subject=Payment%20Plans%20beta">Request beta access</a>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div><p>© 2026 QEW Consulting LLC</p><p>Zoho and Zoho Books are trademarks of Zoho Corporation. QEW Apps is not affiliated with Zoho.</p></div>
+  <div class="foot-links"><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a><a href="refunds.html">Refund policy</a></div>
+</footer>
+
+<script>
+(function(){
+  var TOTAL = 3000;
+  var $ = function(id){ return document.getElementById(id); };
+  var fmt = function(n){ return '$' + n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); };
+  var dfmt = function(d){ return d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}); };
+  var today = new Date();
+  $('invDate').textContent = dfmt(today);
+  var first = new Date(today.getFullYear(), today.getMonth()+1, 5);
+  $('start').value = first.toISOString().slice(0,10);
+
+  function build(){
+    var down = Math.max(0, Math.min(TOTAL, Number($('down').value) || 0));
+    var count = Math.max(1, Math.min(24, Math.round(Number($('count').value) || 1)));
+    var freq = $('freq').value;
+    var parts = $('start').value.split('-');
+    var start = parts.length === 3 ? new Date(+parts[0], +parts[1]-1, +parts[2]) : first;
+    var rest = Math.round((TOTAL - down) * 100);
+    var each = Math.floor(rest / count);
+    var rows = [];
+    if (down > 0) rows.push({label:'Down payment', date:today, amt:down});
+    for (var i=0;i<count;i++){
+      var d = new Date(start);
+      if (freq === 'monthly') d.setMonth(d.getMonth()+i);
+      else d.setDate(d.getDate() + i*(freq === 'weekly' ? 7 : 14));
+      var cents = (i === count-1) ? rest - each*(count-1) : each;
+      rows.push({label:'Installment ' + (i+1), date:d, amt:cents/100});
+    }
+    var list = $('sched'); list.innerHTML = '';
+    var sum = 0;
+    rows.forEach(function(r){
+      sum += r.amt;
+      var li = document.createElement('li');
+      var a = document.createElement('span'); a.textContent = r.label + ' · ' + dfmt(r.date);
+      var b = document.createElement('b'); b.textContent = fmt(r.amt);
+      li.appendChild(a); li.appendChild(b); list.appendChild(li);
+    });
+    var ok = Math.abs(sum - TOTAL) < 0.005 && down < TOTAL;
+    $('check').textContent = ok ? 'Schedule adds up to ' + fmt(TOTAL) + '. Each installment charges automatically on its date.' : 'The down payment must be less than the invoice total.';
+    $('check').className = ok ? 'check' : 'check bad';
+    $('activate').disabled = !ok;
+    return {rows:rows, count:count, method:$('method').value};
+  }
+
+  ['down','count','freq','start','method'].forEach(function(id){ $(id).addEventListener('input', build); $(id).addEventListener('change', build); });
+  $('openPlan').addEventListener('click', function(){
+    var p = $('planPanel'); p.hidden = !p.hidden;
+    this.setAttribute('aria-expanded', String(!p.hidden));
+    if (!p.hidden){ build(); $('down').focus(); }
+  });
+  $('cancel').addEventListener('click', function(){ $('planPanel').hidden = true; $('openPlan').setAttribute('aria-expanded','false'); });
+  $('activate').addEventListener('click', function(){
+    var s = build();
+    var next = s.rows[s.rows[0].label === 'Down payment' ? 1 : 0];
+    $('done').hidden = false;
+    $('done').textContent = 'Sent. Rivera Family Dental gets an email to approve the schedule and confirm the ' + s.method.toLowerCase() + '. Once approved, ' + next.label.toLowerCase() + ' (' + fmt(next.amt) + ') charges on ' + dfmt(next.date) + ', with a reminder 3 days before.';
+    $('invStatus').className = 'status on';
+    $('invStatus').textContent = 'Payment plan pending client approval: ' + s.rows.length + ' payments, ' + s.count + ' scheduled installments.';
+  });
+})();
+</script>
+</body>
+</html>
